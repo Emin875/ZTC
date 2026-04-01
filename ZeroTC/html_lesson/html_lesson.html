@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroToCoder | HTML Mastery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --html-orange: #e44d26;
+            --html-bg: #0f111a;
+            --html-card: #1a1d29;
+            --html-border: #2d3142;
+            --html-text: #bfc2c7;
+            --html-white: #ffffff;
+            --sidebar-w: 320px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        body { 
+            background-color: var(--html-bg); 
+            color: var(--html-text); 
+            font-family: 'Inter', sans-serif; 
+            height: 100vh; 
+            display: flex; 
+            overflow: hidden; 
+        }
+
+        aside {
+            width: var(--sidebar-w);
+            background: var(--html-card);
+            border-right: 2px solid var(--html-border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .aside-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--html-border);
+            background: linear-gradient(to bottom, #1e2231, var(--html-card));
+        }
+
+        .logo-tag {
+            background: var(--html-orange);
+            color: white;
+            padding: 5px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 0.9rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .aside-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--html-white);
+            letter-spacing: -0.5px;
+        }
+
+        .lesson-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .nav-group-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #4f566b;
+            margin: 25px 0 10px 10px;
+            font-weight: 800;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 15px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(228, 77, 38, 0.05);
+            color: var(--html-orange);
+            border-color: rgba(228, 77, 38, 0.2);
+        }
+
+        .nav-item.active {
+            background: var(--html-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(228, 77, 38, 0.3);
+        }
+
+        .nav-num { opacity: 0.5; font-size: 0.7rem; }
+
+        main {
+            flex: 1;
+            background: radial-gradient(circle at top right, #161925, #0f111a);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--html-border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            background: rgba(15, 17, 26, 0.8);
+            z-index: 5;
+        }
+
+        .breadcrumb { font-size: 0.8rem; color: #4f566b; font-family: 'JetBrains Mono'; }
+        .breadcrumb span { color: var(--html-orange); }
+
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 50px;
+            width: 100%;
+        }
+
+        .lesson-header { margin-bottom: 40px; }
+        .lesson-meta { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono';
+        }
+        .tag-version { color: var(--html-orange); border: 1px solid var(--html-orange); padding: 2px 8px; border-radius: 4px; }
+        .tag-time { color: #888; }
+
+        .title-h1 { 
+            font-size: 3.5rem; 
+            color: var(--html-white); 
+            font-weight: 900; 
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .code-window {
+            background: #011627;
+            border-radius: 12px;
+            border: 1px solid var(--html-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .code-top {
+            background: #0b0e14;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--html-border);
+        }
+
+        .code-file { font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #5f7e97; font-weight: 700; }
+        
+        .code-area {
+            padding: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+
+        .t-tag { color: #ff79c6; }
+        .t-attr { color: #50fa7b; }
+        .t-str { color: #f1fa8c; }
+        .t-comm { color: #6272a4; font-style: italic; }
+        .t-val { color: #bd93f9; }
+
+        .btn-copy {
+            background: transparent;
+            border: 1px solid #2d3142;
+            color: #bfc2c7;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Inter';
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-copy:hover { background: var(--html-orange); border-color: var(--html-orange); color: white; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: var(--html-card);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--html-orange);
+        }
+
+        .info-card h4 { color: var(--html-white); margin-bottom: 10px; font-size: 1rem; }
+        .info-card p { font-size: 0.9rem; color: #94a3b8; line-height: 1.6; }
+
+        .main-footer {
+            padding: 40px 50px;
+            border-top: 1px solid var(--html-border);
+            text-align: center;
+            color: #4f566b;
+            font-size: 0.8rem;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--html-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--html-border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--html-orange); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeIn 0.5s ease forwards; }
+
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="aside-header">
+            <div class="logo-tag">HTML_ENGINE</div>
+            <h2 class="aside-title">ZeroToCoder</h2>
+        </div>
+        
+        <nav class="lesson-nav">
+            <div class="nav-group-label">HyperText Markup Language</div>
+            <div id="nav-list-1"></div>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="breadcrumb">ROOT / <span id="bread-category">DOM</span> / <span id="bread-title">INDEX</span></div>
+            <div style="font-family: 'JetBrains Mono'; font-size: 0.75rem; font-weight: 800; color: #4f566b;">
+                STATUS: <span style="color: #27c93f;">● ONLINE</span>
+            </div>
+        </header>
+
+        <div class="content-container animate" id="content-view">
+            </div>
+
+        <footer class="main-footer">
+            &copy; 2026 ZeroToCoder. Bütün hüquqlar qorunur.
+        </footer>
+    </main>
+
+    <script>
+        const htmlRepository = [
+            {
+                group: 1,
+                id: "what_is_html",
+                title: "HTML nədir?",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML (HyperText Markup Language) veb-səhifələrin strukturunu yaratmaq üçün istifadə olunan standart nişanlama dilidir. Bir çox insanın düşündüyünün əksinə, HTML bir proqramlaşdırma dili deyil, sənədin içindəki elementlərin (başlıqlar, paraqraflar, şəkillər) yerini və vəzifəsini müəyyən edən bir <q>skelet</q> sistemidir. <br> <br> <b>1. HTML-in Açılışı və Mənası</b> <br> • HyperText: Səhifələr arasında keçid etməyə imkan verən linklər (keçidlər) sistemidir. <br> • Markup Language: Mətni xüsusi <q>taqlar</q> (tags) vasitəsilə nişanlayaraq brauzerə onun nə olduğunu (məsələn: <q>bu bir başlıqdır</q>) izah edən dildir. <br><br> <b>2. HTML Necə İşləyir?</b><br>HTML faylları brauzerlər (Chrome, Safari, Edge) tərəfindən oxunur. Brauzer kodları deyil, həmin kodların təsvir etdiyi vizual görüntünü bizə təqdim edir. HTML-i bir binanın skeletinə bənzədə bilərik: <br> • HTML: Binanın daşıyıcı sütunları və divarları (Struktur). <br> • CSS: Binanın rəngi, dizaynı və görünüşü (Stil). <br> • JavaScript: Binadakı liftin işləməsi və ya avtomat qapılar (Funksionallıq). <br><br> <b>3. Əsas Kod Strukturu</b> <br> Hər bir HTML sənədi müəyyən bir qəlib daxilində yazılır:",
+                info: [
+                    { h: "&lt;!DOCTYPE html&gt;", p: "Brauzerə bu sənədin ən müasir standart olan HTML5 ilə yazıldığını bildirir." },
+                    { h: "&lt;html lang=<q>az</q>&gt;", p: "Saytın əsas dilinin Azərbaycan dili olduğunu göstərir. Bu, axtarış sistemləri (SEO) üçün çox xeyirlidir." },
+                    { h: "&lt;head&gt;", p: "Bu bölmə saytın <q>beyni</q> kimidir. Burada yazılanlar istifadəçiyə görünmür, lakin saytın parametrləri (başlıq, simvolların kodlaşdırılması) burada təyin olunur." },
+                    { h: "&lt;meta charset=<q>UTF-8</q>&gt;", p: "Azərbaycan əlifbasındakı xüsusi hərflərin (ə, ö, ğ, ç, ş, ı) internet brauzerlərində düzgün görünməsini təmin edir." },
+                    { h: "&lt;title&gt;", p: "Brauzerin yuxarı tab hissəsində görünən saytın adıdır." },
+                    { h: "&lt;body&gt;", p: "Saytın <q>bədəni</q>-dir. İstifadəçinin gördüyü bütün mətnlər, şəkillər və videolar məhz bu teqlərin arasına yazılır." }
+                ],
+                code: `<span class="t-comm">&lt;!-- Sənəd növü --&gt;</span>
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Sənəd Başlığı<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-comm">&lt;!-- Görünən hissə bura yazılır --&gt;</span>
+  <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+            {
+                group: 1,
+                id: "html_basics",
+                title: "HTML-in Əsasları (HTML Basics)",
+                meta: "v1.0 • 15 MIN",
+                desc: "Bu bölmədə biz HTML-in <q>onurğa sütununu</q> təşkil edən ən vacib kod nümunələrini dərindən öyrənəcəyik. Hər bir peşəkar veb-sayt məhz bu sadə bloklardan başlayır.<br><br> <b>1. HTML Sənəd Növünün Təyini (<!DOCTYPE html>)</b><br>Bütün HTML sənədləri mütləq <!DOCTYPE html> bəyannaməsi ilə başlamalıdır.<br> • Niyə vacibdir? Bu bir HTML teqi deyil, brauzerə (Chrome, Safari və s.) deyir ki: <q>Bu sənəd ən müasir olan HTML5 standartı ilə yazılıb</q>. Bu olmasa, brauzer səhifəni köhnə qaydalarla (Quirks mode) oxuya bilər və dizaynınız fərqli görünər. <br><br> <b>2. HTML Başlıqları (Headings)</b> <br> Başlıqlar məzmunu sistemləşdirmək və axtarış sistemlərinə (Google) saytın nə haqqında olduğunu bildirmək üçün istifadə olunur. HTML-də 6 səviyyəli başlıq var: <br> • &lt;h1&gt; — Səhifənin ən vacib başlığı (hər səhifədə yalnız bir dəfə istifadə edilməsi məsləhətdir). <br> • &lt;h2&gt; — Əsas bölmə başlıqları. <br> • &lt;h3&gt; — Alt bölmələr. <br> • &lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt; — Daha kiçik detallar üçün. <br><br> <b>3. HTML Paraqrafları (Paragraphs)</b> <br> Mətnləri qruplaşdırmaq üçün &lt;p&gt; teqi istifadə olunur. Brauzerlər hər paraqrafdan əvvəl və sonra avtomatik olaraq bir az boşluq əlavə edirlər. <br><br> <b>4. HTML Linkləri (Links)</b> <br> Linklər (keçidlər) internetin əsasıdır. <a> teqi vasitəsilə istifadəçini başqa bir səhifəyə yönləndiririk. <br> • <i>href</i> atributu: Linkin hara gedəcəyini (ünvanını) müəyyən edir. <br><br> <b>5. HTML Şəkilləri (Images)</b> <br> Səhifəyə vizuallıq qatmaq üçün <img> teqi istifadə olunur. Bu teqin bağlanış hissəsi (/img) yoxdur. <br> • Səhifəyə vizuallıq qatmaq üçün &lt;img&gt; teqi istifadə olunur. Bu teqin bağlanış hissəsi (/img) yoxdur. <br> • <i>src</i> (source): Şəklin ünvanı və ya fayl adı. <br> • <i>alt</i> (alternative text): Şəkil hər hansı səbəbdən yüklənməsə, yerində görünəcək yazı. <br> • Ölçülər: <i>width</i> (en) və <i>height</i> (hündürlük) atributları ilə şəklin ölçüsünü tənzimləyə bilərsiniz. <br><br> <b>6. HTML Səhifəsinin Tam Nümunəsi</b> <br> Gəlin öyrəndiyimiz hər şeyi bir yerdə görək:",
+                info: [
+                ],
+                code: `
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Mənim İlk Kodlarım<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Xoş Gəlmisiniz!<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu saytda proqramlaşdırmanın sirlərini öyrənəcəksiniz.<span class="t-tag">&lt;/p&gt;</span>
+    <br>
+    <span class="t-tag">&lt;h2&gt;</span>Faydalı Keçidlər<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;a <span class="t-attr">href=</span><span class="t-str">"ders3.html"</span>&gt;</span>Növbəti Dərsə Keç<span class="t-tag">&lt;/a&gt;</span>
+    <br>
+    <span class="t-tag">&lt;h2&gt;</span>Nümunə Şəkil<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;img <span class="t-attr">src=</span><span class="t-str">"web-dizayn.png"</span> <span class="t-attr">alt=</span><span class="t-str">"Veb dizayn nümunəsi" <span class="t-attr">width=</span><span class="t-str">"500"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+                        {
+                group: 1,
+                id: "html_elements",
+                title: "HTML Elementləri",
+                meta: "v1.0 • 15 MIN",
+                desc: "Veb-proqramlaşdırma dünyasında HTML Elementi səhifənin hər bir kiçik hissəsini (başlıq, şəkil, düymə) təyin edən əsas vahiddir. Əgər veb-saytı bir bina hesab etsək, elementlər həmin binanın kərpicləridir. <br><br> <b>1. Elementin Anatomiyası (Quruluşu)</b> <br> Peşəkar bir proqramçı bilməlidir ki, element sadəcə bir teq deyil. O, üç hissədən ibarət olan bir bütöv konstruksiyadır: <br> • Açılış Teqi (Start Tag): Elementin harada başladığını bildirir. Məsələn: &lt;p&gt; <br> • Məzmun (Content): İstifadəçinin ekranda görəcəyi əsas hissə. Məsələn: Salam Dünya! <br> • Bağlanış Teqi (End Tag): Elementin bitdiyini bildirir. Məsələn: &lt;/p&gt; <br><br> <b>2. Elementlərin Növləri: Blok və Sətir-içi</b> <br> HTML elementləri ekranda özlərini necə aparmalarına görə iki böyük qrupa bölünür: <br> • Blok Səviyyəli Elementlər (Block-level): Bu elementlər həmişə yeni sətirdən başlayır və səhifənin bütün enini (soldan sağa) tutur. <br> • <i>Nümunə:</i> &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;, &lt;ul&gt;, &lt;li&gt;. <br> • Sətir-içi Elementlər (Inline): Bu elementlər yeni sətirdən başlamır və yalnız daxilindəki yazı qədər yer tutur. <br> • <i>Nümunə:</i> &lt;a&gt;, &lt;span&gt;, &lt;b&gt;, &lt;i&gt;, &lt;img&gt;. <br><br> <b>3. &lt;Boş&gt; Elementlər (Empty Elements)</b> <br> Bəzi elementlərin daxilində heç bir məzmun olmur və onların bağlanış teqinə ehtiyacı yoxdur. Onlar sadəcə bir funksiyanı yerinə yetirir: <br> • &lt;br&gt; — Sətri aşağı salmaq (Line break). <br> • &lt;hr&gt; — Üfüqi ayırıcı xətt çəkmək. <br> • &lt;img&gt; — Şəkil yerləşdirmək. <br> • &lt;input&gt; — Məlumat daxil etmək üçün sahə. <br><br> <b>4. İç-içə Elementlər (Nested Elements)</b> <br> Peşəkar kod yazılışında elementlər bir-birinin daxilində yerləşir. Buna &lt;Nesting&gt; deyilir. Vacib Qayda: Birinci açılan teq, ən son bağlanmalıdır. <br> <b>Vacib Qayda:</b> Birinci açılan teq, ən son bağlanmalıdır. <br> • <i>Doğru:</i> &lt;p>Mən &lt;b&gt;qalın&lt;/b&gt; yazıram.&lt;/p&gt; <br> • <i>Səhv:</i> &lt;p&gt;Mən &lt;b&gt;qalın yazıram.&lt;/p&gt;&lt;/b&gt; <br><br> <b>5. Dərsin Sonu: Elementlərin İyerarxiyası və Struktur Nümunəsi</b> <br> Aşağıdakı kodda HTML elementlərinin necə bir-birinin daxilində yerləşdiyini (Nesting) və teqlərin düzgün bağlanma qaydasını müşahidə edə bilərsiniz. Bu, veb-səhifənin hər bir hissəsinin necə müstəqil bir element kimi formalaşdığını göstərir:",
+                info: [
+                ],
+                code: `
+<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>HTML Elements Mastery<span class="t-tag">&lt;/title&gt;</span>
+  <span class="t-tag">&lt;/head&gt;</span>
+  <span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Xoş Gəldiniz!<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;hr&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>
+    Bu gün HTML-in <span class="t-tag">&lt;b&gt;</span>ən vacib<span class="t-tag">&lt;/b&gt;</span> hissəsini, yəni <span class="t-tag">&lt;i&gt;</span>elementləri<span class="t-tag">&lt;/i&gt;</span> öyrənirəm. 
+        Unutmayın ki, elementlər bir-birinin <span class="t-tag">&lt;u&gt;</span>daxilində<span class="t-tag">&lt;/u&gt;</span> yerləşə bilər.
+    <span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;h3&gt;</span>Öyrəndiyim Əsas Teqlər:<span class="t-tag">&lt;/h3&gt;</span>
+    <span class="t-tag">&lt;ul&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>h1 - h6:<span class="t-tag">&lt;/b&gt;</span>Başlıqlar üçün.<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>p:<span class="t-tag">&lt;/b&gt;</span>Mətn paraqrafları üçün.<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span><span class="t-tag">&lt;b&gt;</span>br:<span class="t-tag">&lt;/b&gt;</span>Sətri aşağı salmaq üçün (Boş element).<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ul&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span><span class="t-tag">&lt;small&gt;</span>Səhifənin sonu. &copy; 2026 Emin.<span class="t-tag">&lt;/small&gt;</span><span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+            {
+                group: 1,
+                id: "html_attributes",
+                title: "HTML Atributları",
+                meta: "v1.0 • 15 MIN",
+                desc: "HTML elementləri təkbaşına sadəcə bir struktur yaradırsa, <b>atributlar</b> həmin struktura funksionallıq və əlavə məlumat qatır. Bir elementin haraya link verəcəyini, şəklin haradan gələcəyini və ya elementin adını atributlar təyin edir. <br><br> <b>1. Atributun Qızıl Qaydaları</b> <br> Peşəkar kod yazılışında atributlarla bağlı 3 əsas qayda var: <br> • Həmişə açılış teqində yazılır. <br> • Ad və Dəyər cütlüyü şəklində olur: ad='dəyər'. <br> • Dəyərlər həmişə dırnaq işarəsi daxilində yazılır. <br><br> <b>2. Ən Çox İstifadə Olunan Vacib Atributlar</b> <br> • <b>href:</b> &lt;a&gt; teqi ilə istifadə olunur və keçid ünvanını göstərir. <br> <i>Nümunə: &lt;a href='https://google.com'&gt;Axtarış&lt;/a&gt;</i> <br><br> • <b>src və alt:</b> &lt;img&gt; teqi üçün mütləqdir. src şəklin yolunu, alt isə şəkil yüklənməyəndə görünəcək mətni göstərir. <br> <i>Nümunə: &lt;img src='logo.png' alt='Logo'&gt;</i> <br><br> • <b>width və height:</b> Şəkillərin enini və hündürlüyünü təyin edir. <br> <i>Nümunə: &lt;img src='profil.jpg' width='200' height='200'&gt;</i> <br><br> • <b>lang:</b> Həmişə &lt;html&gt; teqində yazılır və saytın dilini bildirir. <br> <i>Nümunə: &lt;html lang='az'&gt;</i> <br><br> <b>3. Qlobal Atributlar</b> <br> Bəzi atributlar var ki, onları istənilən HTML elementinə əlavə etmək olar: <br> • <b>id:</b> Elementə unikal (təkrarolunmaz) bir ad verir. <br> • <b>class:</b> Elementləri qruplaşdırmaq üçün istifadə olunur. <br> • <b>title:</b> Siçanı elementin üzərinə gətirəndə çıxan kiçik məlumat yazısı. <br><br> <b>4. Dərsin Sonu: Atributlar və Funksionallıq Nümunəsi</b> <br> Aşağıdakı kodda HTML elementlərinin atributlar vasitəsilə necə fərdiləşdirildiyini və əlavə funksiyalar qazandığını görə bilərsiniz. Bu, teqlərin sadəcə bir yazı deyil, interaktiv bir elementə çevrildiyi peşəkar nümunədir:",
+                info: [
+                    { h: "href", p: "&lt;a&gt; teqi ilə istifadə olunur və keçid ediləcək ünvanı (URL) göstərir." },
+                    { h: "src", p: "&lt;img&gt; teqi üçün mütləqdir. Şəklin hansı qovluqda və ya saytda olduğunu bildirir." },
+                    { h: "alt", p: "Şəkil yüklənməyəndə və ya görmə məhdudiyyətli şəxslər üçün şəkli təsvir edən mətndir." },
+                    { h: "width / height", p: "Şəkillərin enini və hündürlüyünü təyin etmək üçün istifadə olunur." },
+                    { h: "target", p: "Linkin eyni pəncərədə və ya yeni tabda (_blank) açılacağını təyin edir." },
+                    { h: "lang", p: "&lt;html&gt; teqində yazılır və bütün səhifənin dilini brauzerə bildirir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Atributlar Dünyası<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+    <span class="t-tag">&lt;h1&gt;</span>Mənim Layihələrim<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;p</span> <span class="t-attr">id=</span><span class="t-str">"intro"</span> <span class="t-attr">title=</span><span class="t-str">"Giriş mətni"</span><span class="t-tag">&gt;</span>
+        GitHub profilimə keçid edə bilərsiniz.
+    <span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;a</span> <span class="t-attr">href=</span><span class="t-str">"https://github.com"</span> <span class="t-attr">target=</span><span class="t-str">"_blank"</span><span class="t-tag">&gt;</span>Profilimi Gör<span class="t-tag">&lt;/a&gt;</span>
+
+    <span class="t-tag">&lt;br&gt;&lt;br&gt;</span>
+
+    <span class="t-tag">&lt;img</span> <span class="t-attr">src=</span><span class="t-str">"image.png"</span> <span class="t-attr">alt=</span><span class="t-str">"Nümunə"</span> <span class="t-attr">width=</span><span class="t-str">"120"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_headings",
+                title: "HTML Başlıqları",
+                meta: "v1.0 • 15 MIN",
+                desc: "Veb-səhifələrdə məlumatın strukturunu qurmaq üçün <b>Başlıqlar</b> (Headings) istifadə olunur. Onlar oxucuya (və axtarış sistemlərinə) səhifənin hansı hissəsinin daha vacib olduğunu bildirir. <br><br> <b>1. Başlıq Səviyyələri (h1 - h6)</b> <br> HTML-də cəmi 6 növ başlıq var. Rəqəm böyüdükcə başlığın əhəmiyyəti və vizual ölçüsü kiçilir: <br> • <b>&lt;h1&gt;:</b> Ən böyük və əsas başlıq. Bir səhifənin <q>adıdır</q>. <br> • <b>&lt;h2&gt;:</b> Əsas bölmələrin başlığı. <br> • <b>&lt;h3&gt;:</b> Alt bölmələr üçün. <br> • <b>&lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt;:</b> Daha kiçik detallar və nadir hallarda istifadə olunan başlıqlar. <br><br> <b>2. Peşəkar Qaydalar (SEO üçün vacibdir)</b> <br> • <b>Yalnız bir ədəd &lt;h1&gt;:</b> Hər səhifədə yalnız bir dənə &lt;h1&gt; teqi olmalıdır. <br> • <b>Ardıcıllığı qoru:</b> Heç vaxt &lt;h1&gt;-dən birbaşa &lt;h3&gt;-ə tullanma. Pilləkən kimi h1 -> h2 -> h3 ardıcıllığı ilə getməlisən. <br> • <b>Ölçü üçün istifadə etmə:</b> Yazını sadəcə böyük göstərmək üçün başlıq teqlərindən istifadə etməyin. Teqlər yalnız məna daşımalıdır. <br><br> <b>3. Dərsin Sonu: Başlıqlar və Struktur Nümunəsi</b> <br> Aşağıdakı kodda başlıqların necə iyerarxik (pilləli) şəkildə düzüldüyünü görə bilərsən. Bu, peşəkar bir veb-saytın skeletidir:",
+                info: [
+                    { h: "&lt;h1&gt;", p: "Səhifənin ən yüksək səviyyəli başlığıdır. Google üçün ən vacib mətndir." },
+                    { h: "&lt;h2&gt;", p: "Mövzunun ana başlıqları üçün istifadə olunur." },
+                    { h: "&lt;h3&gt;", p: "H2 başlıqlarının altındakı mövzuları qruplaşdırır." },
+                    { h: "&lt;h4&gt; - &lt;h6&gt;", p: "Daha aşağı dərəcəli başlıq iyerarxiyasını təmsil edir." },
+                    { h: "SEO Mənası", p: "Başlıqlar axtarış motorlarına saytın skeletini başa düşməyə kömək edir." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;meta</span> <span class="t-attr">charset=</span><span class="t-str">"UTF-8"</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Başlıqlar Dərsi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h1&gt;</span>Azərbaycanın Tarixi Şəhərləri<span class="t-tag">&lt;/h1&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Qədim şəhərlərimiz haqqında məlumat:<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>1. Bakı Şəhəri<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bakı ölkəmizin paytaxtıdır.<span class="t-tag">&lt;/p&gt;</span>
+    
+    <span class="t-tag">&lt;h3&gt;</span>Bakının Tarixi Abidələri<span class="t-tag">&lt;/h3&gt;</span>
+    <span class="t-tag">&lt;ul&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>İçərişəhər<span class="t-tag">&lt;/li&gt;</span>
+        <span class="t-tag">&lt;li&gt;</span>Qız Qalası<span class="t-tag">&lt;/li&gt;</span>
+    <span class="t-tag">&lt;/ul&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>2. Gəncə Şəhəri<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Gəncə ikinci ən böyük şəhəridir.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;footer&gt;</span>
+        <span class="t-tag">&lt;hr&gt;</span>
+        <span class="t-tag">&lt;p&gt;&lt;small&gt;</span>&copy; 2026 ZeroToCoder Ensiklopediyası<span class="t-tag">&lt;/small&gt;&lt;/p&gt;</span>
+    <span class="t-tag">&lt;/footer&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+{
+                group: 1,
+                id: "html_paragraphs",
+                title: "HTML Paraqrafları",
+                meta: "v1.0 • 10 MIN",
+                desc: "Veb-səhifədəki düz mətnləri qruplaşdırmaq və onları nizamlı şəkildə təqdim etmək üçün <b>Paraqraflardan</b> istifadə olunur. <br><br> <b>1. Paraqrafın İşləmə Prinsipi</b> <br> Brauzerlər hər bir &lt;p&gt; teqindən əvvəl və sonra avtomatik olaraq bir qədər boşluq (margin) əlavə edir. Bu, mətn bloklarının bir-birinə yapışmasının qarşısını alır. <br> • <b>Qeyd:</b> HTML-də kod daxilində nə qədər çox boşluq (space) və ya yeni sətir (enter) qoysanız da, brauzer bunların hamısını tək bir boşluq kimi qəbul edəcək. Məhz buna görə mətnləri bölmək üçün mütləq &lt;p&gt; teqi lazımdır.<br><br> <b>2. Sətir Altına Keçid (&lt;br&gt;)</b> <br> Yeni paraqrafa keçmədən, mətni sadəcə aşağı sətirdən davam etdirmək üçün istifadə olunur. Bu teqin bağlanış teqi yoxdur. <br><br> <b>3. Üfüqi Bölücü Xətt (&lt;hr&gt;)</b> <br> Mövzuları bir-birindən vizual olaraq ayırmaq üçün istifadə olunan düz xəttdir. Səhifənin bir hissəsinin bitdiyini və yeni mövzunun başladığını göstərir. <br><br> <b>4. Ön-formatlı Mətn (&lt;pre&gt;)</b> <br> Əgər mətni kodda necə yazmısınızsa (boşluqlar və enter-lər daxil olmaqla) brauzerdə də eynilə görünməsini istəyirsinizsə, bu teqdən istifadə etməlisiniz. <br><br> <b>5. Dərsin Sonu: Mətn Strukturu və Boşluq Nümunəsi</b> <br> Aşağıdakı kodda paraqrafların, sətir keçidlərinin və ön-formatlı mətnlərin real veb-səhifədə necə göründüyünü müşahidə edə bilərsən. Bu, mətnlərin oxunurluğunu təmin edən əsas struktur nümunəsidir:",
+                info: [
+                    { h: "&lt;p&gt;", p: "Mətnləri paraqraflara bölmək üçün istifadə olunan əsas teqdir." },
+                    { h: "&lt;br&gt;", p: "Mətni növbəti sətirə keçirən boş elementdir." },
+                    { h: "&lt;hr&gt;", p: "Mövzular arasında üfüqi ayırıcı xətt çəkir." },
+                    { h: "&lt;pre&gt;", p: "Bütün boşluqları və sətir keçidlərini olduğu kimi qoruyur." }
+                ],
+                code: `<span class="t-tag">&lt;!DOCTYPE</span> <span class="t-attr">html</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;html</span> <span class="t-attr">lang=</span><span class="t-str">"az"</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;head&gt;</span>
+    <span class="t-tag">&lt;title&gt;</span>Paraqraf Nümunəsi<span class="t-tag">&lt;/title&gt;</span>
+<span class="t-tag">&lt;/head&gt;</span>
+<span class="t-tag">&lt;body&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Standart Paraqraf<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu birinci paraqrafdır. Brauzer bunun ətrafında boşluq buraxır.<span class="t-tag">&lt;/p&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu isə ikinci paraqrafdır.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Sətir Keçidi (&lt;br&gt;)<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;p&gt;</span>Bu mətndə birinci sətir bitir,<span class="t-tag">&lt;br&gt;</span>
+    bu isə eyni paraqraf daxilindəki ikinci sətirdir.<span class="t-tag">&lt;/p&gt;</span>
+
+    <span class="t-tag">&lt;hr&gt;</span>
+
+    <span class="t-tag">&lt;h2&gt;</span>Ön-formatlı Mətn (&lt;pre&gt;)<span class="t-tag">&lt;/h2&gt;</span>
+    <span class="t-tag">&lt;pre&gt;</span>
+        Burada   necə    boşluq
+        qoyuramsa,   brauzerdə
+        eləcə   görünəcək.
+    <span class="t-tag">&lt;/pre&gt;</span>
+
+<span class="t-tag">&lt;/body&gt;</span>
+<span class="t-tag">&lt;/html&gt;</span>`
+            },
+        ];
+
+        function renderLesson(id) {
+            const item = htmlRepository.find(x => x.id === id);
+            const container = document.getElementById('content-view');
+                        
+            container.classList.remove('animate');
+            void container.offsetWidth;
+            container.classList.add('animate');
+
+            container.innerHTML = `
+                <div class="lesson-header">
+                    <div class="lesson-meta">
+                        <span class="tag-version">${item.meta.split(' • ')[0]}</span>
+                        <span class="tag-time">⏱ ${item.meta.split(' • ')[1]}</span>
+                    </div>
+                    <h1 class="title-h1">${item.title}</h1>
+                </div>
+
+                <p class="description">${item.desc}</p>
+
+                <div class="code-window">
+                    <div class="code-top">
+                        <div class="code-file">SNIPPET: ${item.id.toUpperCase()}.HTML</div>
+                        <button class="btn-copy" onclick="copy(this)">KOPYALA</button>
+                    </div>
+                    <div class="code-area">
+                        <pre><code>${item.code}</code></pre>
+                    </div>
+                </div>
+
+                </div> 
+
+    ${item.descAfter ? `<p class="description">${item.descAfter}</p>` : ''}
+<div class="info-grid">
+            ${item.info.map(i => `
+                <div class="info-card">
+                    <h4>${i.h}</h4>
+                    <p>${i.p}</p>
+                </div>
+            `).join('')}
+        </div>
+            `; 
+
+            document.getElementById('bread-title').innerText = item.id.toUpperCase();
+            
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.toggle('active', el.getAttribute('data-id') === id);
+            });
+        }
+
+        function init() {
+            for(let i=1; i<=3; i++) {
+                const list = document.getElementById(`nav-list-${i}`);
+                htmlRepository.filter(x => x.group === i).forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'nav-item';
+                    div.setAttribute('data-id', item.id);
+                    div.innerHTML = `<span class="nav-num">0${index+1}</span> ${item.title}`;
+                    div.onclick = () => renderLesson(item.id);
+                    list.appendChild(div);
+                });
+            }
+            renderLesson('what_is_html');
+        }
+
+        function copy(btn) {
+            const code = btn.parentElement.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code);
+            btn.innerText = "✓ KOPYALANDI";
+            setTimeout(() => btn.innerText = "KOPYALA", 2000);
+        }
+
+        init();
+    </script>
+</body>
+</html>
